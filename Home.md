@@ -166,7 +166,11 @@ A good example of this is how AICM represents features as simple entities with a
 
 This is important as when viewing the data we have to recombine the data together to display it as close as possible to the AICM (for the viewer conviniens) and not how it is actually stored / structured (in databse or xml format). Delorean handels all the data in its AIXM form, this is also true for the schema that is generated in postgrSQL. This means directly viewing the tables serves almost no purpose. 
 
-The solution is to generate Views or Materialized Views (or nested combinations of views) to reconstruct the AIXM data structure in a way that closely resembles the AICM. While an exact strategy has not yet been defined some exmple can be found in (TODO LINK TO psql view) wich comme close to the AICM. 
+The solution is to generate Views or Materialized Views (or nested combinations of views) to reconstruct the AIXM data structure in a way that closely resembles the AICM. While an exact strategy has not yet been defined some exmple can be found in [here](https://github.com/3l-gee/delorean/tree/main/postgres/a5_1) wich comme close to the AICM. The order in which you apply these views matters as contain nested combinations of views. To use this folder you should apply them in this order : 
+1) geometry
+2) notes
+3) shared
+4) any other views
 
 AIXM has strong GIS capabilities based on Geography Markup Language [gml](https://www.ogc.org/publications/standard/gml/) These elements require specialized handling, which is explained in (TODO: Dev Guide GIS/Adapter). These elemenet can not be used directly as they are for the most part incomplete and divided in parts. They can however be rendered with views (TODO psql gis view). These views are quite complicated as they cover all authorized GML usecases in AIXM. 
 
