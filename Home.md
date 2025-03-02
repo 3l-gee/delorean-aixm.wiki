@@ -158,9 +158,29 @@ To export the contents of the database type ```db```, the id of the container ``
 > * Old slices will be filtered out.
 > * Unvalid correction slices will be excluded to ensure only valid records are exported.
 
-# Development Guide
+# Postgres & QGIS
+
+AIXM is composed of two concepts the Aeronautical Information Conceptual Model (AICM) and the technical implementation of it (AIXM XSD). AICM is a UML-based model that describes classes and objects (AIXM UML), while the technical implementation (AIXM XSD) defines the hierarchical structure of features in greater detail. The main isssue beeing, we want to use aimx like it is show in the AICM but it must work following the technicall implementation of it (XSD). 
+
+A good example of this is how AICM represents features as simple entities with attributes and components, whereas AIXM XSD structures features with a type containing a list of timeslice properties, each referencing a specific timeslice instance. All this is required so that featues can have a unique UUID but multiple timeslicess wiht different time period wich each have different attributes, additoonally differenty types of timeslicess as well as correction timeslices are allowed.
+
+This is important as when viewing the data we have to recombine the data together to display it as close as possible to the AICM (for the viewer conviniens) and not how it is actually stored / structured (in databse or xml format). Delorean handels all the data in its AIXM form, this is also true for the schema that is generated in postgrSQL. This means directly viewing the tables serves almost no purpose. 
+
+The solution is to generate Views or Materialized Views (or nested combinations of views) to reconstruct the AIXM data structure in a way that closely resembles the AICM. While an exact strategy has not yet been defined some exmple can be found in (TODO LINK TO psql view) wich comme close to the AICM. 
+
+AIXM has strong GIS capabilities based on Geography Markup Language [gml](https://www.ogc.org/publications/standard/gml/) These elements require specialized handling, which is explained in (TODO: Dev Guide GIS/Adapter). These elemenet can not be used directly as they are for the most part incomplete and divided in parts. They can however be rendered with views (TODO psql gis view). These views are quite complicated as they cover all authorized GML usecases in AIXM. 
+
+The difference between AIXM and AICM also impacts data generation. For example, modifying a feature should trigger the creation of a new timeslice, apply the change, and mark the old timeslice as closed.
+
+> _In the future, this could be managed using stored procedures in PostgreSQL, along with layouts and automated actions in QGIS._
 
 # Architecture & Design
+
+The concept of Delorean is heavily inspired by [Interlis](https://www.interlis.ch/en) which  also uses the idea of a separation between the schema and the dataset. The Interlis schema is then used to validate the datasetand to generate the database schema.
+Interlis also allows  users with minimal programming skills to generate their own schema that can be used in the different applications. 
+Both Interlis and Deloran share the same objective: "how to make sure that the datasets exchanged between systems follow the same specification and how to validate them".
+
+Deloran borrows these concepts to apply them to specific AIXM use cases. However, AIXM differs from the traditional single validation file we find in Interlis as AIXM has an XSD file that describes the relationships, patterns and enumerations and a business rules document that describes what is allowed and what is not (TODO link to AIXM-BR-SBVR).
 
 # Support & Community
 
