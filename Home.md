@@ -170,7 +170,8 @@ The solution is to generate Views or Materialized Views (or nested combinations 
 1) geometry
 2) notes
 3) shared
-4) any other views
+4) organisation
+5) any other views
 
 AIXM has strong GIS capabilities based on Geography Markup Language [gml](https://www.ogc.org/publications/standard/gml/) These elements require specialized handling, which is explained in (TODO: Dev Guide GIS/Adapter). These elemenet can not be used directly as they are for the most part incomplete and divided in parts. They can however be rendered with views (TODO psql gis view). These views are quite complicated as they cover all authorized GML usecases in AIXM. 
 
