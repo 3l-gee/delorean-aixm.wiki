@@ -126,7 +126,37 @@ Examples:
 [INFO] Successfully marshalled
 ```
 
-## db
+## DB
+
+Although we have defined our database connection credentials in ```db_config``` we haven't yet opened a connection yet. To open a connection type ```db```, the id of the container ```35591d``` or to use the container ``` - ``` finally type ```startup```. This process will first check if the database exists, check that the credentials are correct,  generate the required schema and extension (TODO link to psql schema generation), fand finally depending on what was selected in ```db_config``` for hbm2ddl option, it will apply its effect to the database.
+```bash
+# Open a database connection
+> db - startup
+[INFO] Sucessfully generated schema and extensions
+# Hibernate logs...
+[INFO] Successfully generated mappings
+```
+
+To load the dataset type ```db```, the id of the container ```35591d``` or to use the container ``` - ``` finally type ```load```.
+
+```bash
+# Importing the dataset
+> db - load
+# INFO: Session Metrics { ... } 
+[INFO] Successfully loaded
+```
+
+To export the contents of the database type ```db```, the id of the container ```35591d``` or to use the container ``` - ```,  type ```export``` finally type the id of the root element you want to export, the root element being the AixmBasicMessage feature which can be found in the table ```public.aixm_basic_message```.
+
+```bash
+# Exporting dataset
+> db - export 1 
+[INFO] Successfully exported
+```
+
+>_In the future, there will be an option to filter the database extraction by time and feature type, this will be required as the database is supposed to store all timeslices but only correct and relavant timeslices should be exported in a AIXM file. The following enhancements are planned:_
+> * Old slices will be filtered out.
+> * Unvalid correction slices will be excluded to ensure only valid records are exported.
 
 # Development Guide
 
