@@ -58,3 +58,34 @@ sequenceDiagram
     psql->>psql:stored prc
     psql->>layer:compute
 ```
+
+
+```mermaid
+---
+title: Timeslices Update process
+---
+flowchart TD
+    A[timeslice::approved] ==>|update| C[timeslice::pending]
+    C ==> F(edit)
+    F ==> C
+    C ==> |aproved| E[timeslice::approved]
+    A-.-> AA[(update trigger)]
+    AA -.-> C
+    C -.-> AB[(approve trigger)]
+    AB -.-> E
+```
+
+```mermaid
+---
+title: Timeslices Correct process
+---
+flowchart TD
+    A[timeslice::approved] ==>|correct| C[timeslice::pending]
+    C ==> F(edit)
+    F ==> C
+    C ==> |aproved| E[timeslice::approved]
+    A-.-> AA[(Correct trigger)]
+    AA -.-> C
+    C -.-> AB[(approve trigger)]
+    AB -.-> E
+```
